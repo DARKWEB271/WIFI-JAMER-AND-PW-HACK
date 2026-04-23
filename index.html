@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITAL DON - ELITE TECH</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        /* Border Glow & Colors Blinking Animation */
+        @keyframes neonBlink {
+            0%, 100% {
+                border-image-source: linear-gradient(45deg, #ff00ff, #00ffff, #ff0000, #00ff00);
+                box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+            }
+            50% {
+                border-image-source: linear-gradient(45deg, #00ff00, #ff0000, #00ffff, #ff00ff);
+                box-shadow: 0 0 60px rgba(255, 0, 255, 0.8);
+            }
+        }
+
+        @keyframes textPulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+            50% { opacity: 0.6; text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff; }
+        }
+
+        /* Melty Lighting Effect for Video Box */
+        @keyframes meltyGlow {
+            0% { box-shadow: 0 0 20px #ff00ff, inset 0 0 10px #ff00ff; border-color: #ff00ff; }
+            33% { box-shadow: 0 0 40px #00ffff, inset 0 0 20px #00ffff; border-color: #00ffff; }
+            66% { box-shadow: 0 0 20px #00ff00, inset 0 0 10px #00ff00; border-color: #00ff00; }
+            100% { box-shadow: 0 0 40px #ff0000, inset 0 0 20px #ff0000; border-color: #ff0000; }
+        }
+
+        .neon-box {
+            position: relative;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 5px solid;
+            border-image-slice: 1;
+            backdrop-filter: blur(12px);
+            max-width: 500px;
+            text-align: center;
+            animation: neonBlink 1.5s infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0;
+            animation: textPulse 1s infinite;
+        }
+
+        .highlight { color: #ff00ff; text-shadow: 0 0 15px #ff00ff; }
+
+        .device-badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            text-transform: uppercase;
+            font-weight: bold;
+            box-shadow: inset 0 0 15px #00ff00, 0 0 20px #00ff00;
+        }
+
+        .order-btn {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(0, 255, 0, 0.2);
+            font-weight: bold;
+            border: 2px solid #00ff00;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .order-btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 30px #00ff00;
+            transform: scale(1.1);
+        }
+
+        /* Video Container Styling */
+        .video-box {
+            width: 90%;
+            max-width: 450px;
+            border: 4px solid #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: meltyGlow 3s infinite alternate;
+            background: #000;
+            position: relative;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <div class="bg-glow"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="Digital Don.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="neon-box">
+        <h1>DIGITAL <span class="highlight">DON</span></h1>
+        <p style="letter-spacing: 2px;">Welcome TO DIGITAL DON WORLD</p>
+        <hr style="border: 0.5px solid #444; margin: 25px 0;">
+        <p style="font-weight: bold;">KING OF HACKERS</p>
+        
+        <div class="device-badge">WIFI JAMMER AND PW HACK</div>
+        
+        <div style="margin-top: 30px;">
+            <a href="https://wa.me/923283686756?text=ASSALAMUALAIKUM%20SIR%20I%20WANT%20TO%20THIS%20DEVICE%20TELL%20ME%20THE%20PRICE...." class="order-btn">
+                READY TO ORDER
+            </a>
+        </div>
+    </div>
+
+    <div class="video-box">
+        <video id="wifiVideo" controls onplay="pauseMusic()" onpause="resumeMusic()">
+            <source src="wifi.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        var music = document.getElementById("bgMusic");
+        var video = document.getElementById("wifiVideo");
+
+        // Background music play function
+        function playMusic() {
+            if (music.paused && video.paused) {
+                music.play().catch(function(error) {
+                    console.log("Interaction required for audio.");
+                });
+            }
+        }
+
+        // Video play hone par music band
+        function pauseMusic() {
+            music.pause();
+        }
+
+        // Video pause/finish hone par music wapis start
+        function resumeMusic() {
+            music.play();
+        }
+    </script>
+
+</body>
+</html>
